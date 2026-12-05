@@ -12,9 +12,11 @@ workloads/mealie/         # Deployment, PVC 5 Gi (SQLite), Service, IngressRoute
 
 ### Avant de synchroniser
 
-1. **DNS** : chez le fournisseur DNS de `jmz01.org`, créer l'enregistrement
-   `mealie` → même cible que `homeassistant` (A vers l'IP publique, ou CNAME
-   `mealie` → `homeassistant.jmz01.org`).
+1. **DNS Cloudflare** (zone `jmz01.org` → DNS → Records → Add record) :
+   `CNAME` `mealie` → `homeassistant.jmz01.org`, même statut de proxy
+   (nuage orange ou gris) que l'enregistrement `homeassistant`.
+   Si l'accès passe par un **Cloudflare Tunnel**, ajouter plutôt un
+   *Public hostname* `mealie.jmz01.org` → `https://<traefik>:443` dans le tunnel.
 2. **Cert resolver Traefik** : l'IngressRoute utilise `certResolver: letsencrypt` ;
    adapter si ton resolver porte un autre nom.
 3. **StorageClass** : le PVC utilise la classe par défaut du cluster.
