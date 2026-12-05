@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mealie-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  # storageClassName: local-path   # à décommenter / adapter si pas de StorageClass par défaut
+  resources:
+    requests:
+      storage: 5Gi
