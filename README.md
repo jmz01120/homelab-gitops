@@ -5,7 +5,6 @@ Dépôt GitOps (Argo CD + Traefik) du homelab.
 ## Mealie — `https://mealie.jmz01.org`
 
 ```
-bootstrap/root-app.yaml   # app-of-apps Argo CD (à appliquer une fois)
 apps/mealie.yaml          # Application Argo CD
 workloads/mealie/         # Deployment, PVC 5 Gi (SQLite), Service, IngressRoute Traefik
 ```
@@ -24,11 +23,9 @@ workloads/mealie/         # Deployment, PVC 5 Gi (SQLite), Service, IngressRoute
 
 ### Déploiement
 
-```sh
-kubectl apply -n argocd -f bootstrap/root-app.yaml
-```
-
-Argo CD suit la branche `main`.
+⚠️ Le cluster possède déjà une Application Argo CD `root` (app-of-apps) :
+ne jamais créer ici d'Application nommée `root`. Mealie doit être référencé
+depuis l'app-of-apps existante.
 
 ### Premier accès
 
