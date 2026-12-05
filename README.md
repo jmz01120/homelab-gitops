@@ -14,11 +14,12 @@ workloads/mealie/         # Deployment, PVC 5 Gi (SQLite), Service, IngressRoute
 
 1. **Route Cloudflare Tunnel** (Zero Trust → Networks → Tunnels → tunnel →
    Public hostnames / Routes → Add) : subdomain `mealie`, domain `jmz01.org`,
-   service = l'entrée de Traefik dans le cluster. Cloudflare crée lui-même
+   service `HTTP` → `traefik.kube-system.svc.cluster.local:80` (cloudflared dans
+   le cluster) ou `<IP de Traefik>:80` (cloudflared hors cluster). Cloudflare crée lui-même
    l'enregistrement DNS `mealie.jmz01.org` et gère le certificat HTTPS.
    Mealie est totalement indépendant de `homeassistant.jmz01.org`.
-2. **Cert resolver Traefik** : l'IngressRoute utilise `certResolver: letsencrypt` ;
-   adapter si ton resolver porte un autre nom.
+2. **Traefik** : l'IngressRoute écoute sur l'entrypoint `web` (HTTP), sans certificat :
+   le HTTPS est géré par Cloudflare.
 3. **StorageClass** : le PVC utilise la classe par défaut du cluster.
 
 ### Déploiement
